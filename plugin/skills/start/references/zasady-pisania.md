@@ -19,7 +19,7 @@ Pole „Forma gramatyczna” w Biblii:
 - **męska**: formą męską (zrobiłem, nauczyłem się, przekonany);
 - **marka**: pierwsza osoba bez form rodzajowych: liczba mnoga (zrobiliśmy), czas teraźniejszy albo konstrukcje bezosobowe.
 
-Do ODBIORCY zawsze formy uniwersalne: czas teraźniejszy albo bezosobowo. Nigdy nie zgaduj płci odbiorcy. Nie zgaduj płci twórcy z imienia: gdy pola brak, zapytaj.
+Do ODBIORCY zawsze formy uniwersalne: czas teraźniejszy albo bezosobowo. Nigdy nie zgaduj płci odbiorcy. Dotyczy to też hooków, napisów na ekran i CTA, nawet gdy awatar w Biblii jest kobietą albo mężczyzną: „jesz dobre rzeczy w złej kolejności”, nie „jadłaś”; „masz już dość”, nie „jesteś zmęczona”. Nie zgaduj płci twórcy z imienia: gdy pola brak, zapytaj.
 
 W innym języku niż polski powiedz sobie, KIM jest twórca (kobietą, mężczyzną, marką), i używaj form naturalnych dla tego języka.
 
