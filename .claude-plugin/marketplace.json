@@ -1,0 +1,12 @@
+{
+  "name": "content-forge",
+  "description": "Content Forge: planowanie i pisanie contentu z AI głosem Twojej marki",
+  "owner": { "name": "Patrycja Dryja" },
+  "plugins": [
+    {
+      "name": "content-forge",
+      "source": "./plugin",
+      "description": "Biblia marki, DNA głosu, filary, sesja tematów, plan, hooki, rolki, posty, JJC, storytelling, recykling"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+web/.env
+web/app/config.php
+web/app/content-forge/api/logs/
+*.bak
+.DS_Store

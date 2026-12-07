@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Pliki z konfiguracją i kodem pomocniczym nie są stronami - nie otwieramy ich z przeglądarki.
+<FilesMatch "^(config|config\.example|db-config|wp-load|auth-check|schema)\.(php|sql)$">
+  Require all denied
+</FilesMatch>

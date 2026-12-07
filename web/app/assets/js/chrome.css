@@ -1,0 +1,307 @@
+/* app-chrome/chrome.css - JEDYNE zrodlo stylow wspolnego topbara.
+   Wyekstrahowane z Content Forge (kanon). Edytujesz TUTAJ, nie w aplikacjach. */
+[data-theme="light"] nav.app-topbar{background:rgba(243,241,250,0.55);border-bottom-color:var(--border);}
+[data-theme="light"] .nav-ai{background:linear-gradient(90deg,#7C3AED,#E91E8C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+[data-theme="light"] .bible-pill{background:rgba(255,255,255,0.5);border-color:rgba(0,0,0,0.1);}
+.nav-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:var(--chip-h);padding:0 13px;
+  border-radius:var(--chip-r);
+  border:1px solid var(--border2);
+  background:var(--surface2);
+  -webkit-backdrop-filter:blur(10px) saturate(180%);
+  backdrop-filter:blur(10px) saturate(180%);
+  color:var(--text-muted);
+  font-family:var(--font-body);font-size:12px;font-weight:600;
+  letter-spacing:-0.01em;line-height:1;white-space:nowrap;
+  text-decoration:none;cursor:pointer;flex-shrink:0;
+  transition:background var(--t-fast) var(--ease-out),
+             border-color var(--t-fast) var(--ease-out),
+             color var(--t-fast) var(--ease-out);
+}
+.nav-chip:hover{
+  background:var(--surface3);
+  border-color:var(--border);
+  color:var(--text);
+}
+.nav-chip:active{background:var(--surface4);}
+.nav-chip:focus-visible{
+  outline:2px solid var(--ring-focus);
+  outline-offset:2px;
+}
+.nav-chip.is-icon{width:var(--chip-h);padding:0;}
+.nav-chip svg{display:block;flex-shrink:0;}
+.nav-chip.is-exit:hover{
+  border-color:var(--pink-border);
+  background:var(--pink-soft);
+  color:var(--pink);
+}
+nav.app-topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:var(--z-nav);
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+  background:rgba(15,10,30,0.52);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  border-bottom:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.nav-left{display:flex;align-items:center;gap:16px;}
+.nav-brand{display:flex;flex-direction:row;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.02em;color:var(--text);}
+.nav-ai{background:var(--brand-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-sub{font-family:var(--font-body);font-size:10px;font-weight:500;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;}
+.nav-sep{width:1px;height:28px;background:var(--border2);}
+.nav-tool-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text-muted);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.cf-sync-badge{
+  /* Geometrie niesie .nav-chip - tutaj zostaje wylacznie zachowanie zanikania. */
+  transition:opacity var(--t-base), background var(--t-fast) var(--ease-out),
+             border-color var(--t-fast) var(--ease-out);
+}
+.cf-sync-badge.cf-sync-fade{opacity:0;pointer-events:none;}
+.cf-sync-badge.sync-saving{border-color:rgba(201,168,76,0.3);color:var(--gold);background:var(--gold-soft);}
+.cf-sync-badge.sync-saved{border-color:rgba(80,229,160,0.25);color:var(--green);background:rgba(80,229,160,0.06);}
+.cf-sync-badge.sync-error{border-color:rgba(255,59,154,0.3);color:var(--pink);background:rgba(255,59,154,0.07);}
+.cf-sync-badge.sync-loading{border-color:rgba(151,125,255,0.3);color:var(--purple);background:var(--purple-soft);}
+.cf-sync-icon{font-size:11px;}
+.cf-sync-text{font-size:11px;}
+.bible-pill{
+  /* Stan marki niesie kolor, geometrie .nav-chip. Zielony = uzupelniona. */
+  border-color:var(--green-soft);
+  background:rgba(80,229,160,0.06);
+  color:var(--text);
+}
+.bible-pill:hover{border-color:rgba(80,229,160,0.35);background:rgba(80,229,160,0.11);color:var(--text);}
+.bible-pill.is-empty{border-color:var(--border2);background:var(--surface2);color:var(--text-muted);}
+.bible-pill.is-empty:hover{border-color:var(--gold-border);background:var(--gold-soft);color:var(--gold);}
+.bible-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);flex-shrink:0;
+  transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;
+}
+.bible-pill:hover .bible-dot{transform:scale(1.35);box-shadow:0 0 12px var(--green);}
+.bible-pill.is-empty:hover .bible-dot{box-shadow:0 0 12px var(--gold);}
+.bible-dot.off{background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,.6);}
+.bible-text{font-size:11px;font-weight:600;color:var(--green);font-family:var(--font-body);letter-spacing:0.06em;text-transform:uppercase;}
+.bible-text.off{color:var(--text-dim);}
+.nav-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:var(--radius-sm);
+  border:1px solid var(--border2);background:var(--surface2);
+  color:var(--text-muted);font-size:12px;font-weight:500;
+  font-family:var(--font-body);cursor:pointer;transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s;
+  text-decoration:none;white-space:nowrap;
+}
+.nav-btn:hover{border-color:var(--purple-border);color:var(--text);background:var(--purple-soft);}
+  .nav-tool-name,.nav-sep,.nav-brand{display:none;}
+  .nav-btn{display:none;}
+  .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+.cel-pill{border-color:rgba(151,125,255,0.35);background:rgba(151,125,255,0.09);color:var(--text);}
+.cel-pill:hover{border-color:rgba(151,125,255,0.6);background:rgba(151,125,255,0.16);color:var(--text);}
+.cel-pill.is-empty{border-color:var(--border2);background:var(--surface2);color:var(--text-muted);}
+.cel-pill.is-empty:hover{border-color:var(--gold-border);background:var(--gold-soft);color:var(--gold);}
+.cel-pill.is-po{border-color:rgba(255,59,154,0.4);background:rgba(255,59,154,0.08);}
+.cel-pill .cel-dni{opacity:0.7;font-weight:500;}
+[data-theme="light"] .cel-pill{background:rgba(124,61,255,0.07);border-color:rgba(124,61,255,0.25);}
+[data-theme="light"] .cel-pill.is-empty{background:rgba(255,255,255,0.5);border-color:rgba(0,0,0,0.1);}
+.tryb-seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--border2);background:var(--surface2);gap:2px;}
+.tryb-seg-btn{border:0;background:transparent;color:var(--text-muted);font-family:var(--font-body);font-size:12px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s;}
+.tryb-seg-btn:hover{color:var(--text);}
+.tryb-seg-btn.on{background:var(--purple);color:#fff;}
+[data-theme="light"] .tryb-seg-btn.on{background:#7C3DFF;color:#fff;}
+.cf-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.02em;color:var(--text,var(--white));white-space:nowrap;}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   NAWIGACJA TELEFONU (Content Forge + Biblia)
+   Powod: na 390 px z gornego paska widac bylo 362 z 805 px, a z listy narzedzi
+   370 z 1619 (11 kart, widocznych dwie i pol). Reszta siedziala za przewijaniem
+   w bok, o ktorym nic nie informowalo - stad "nawigacja jest nieintuicyjna".
+   Zamiast dwoch slepych paskow: staly dolny pasek z pomieszczeniami i dwie
+   karty. Zadna karta nie dubluje markupu - to te same `.nav-right` i `.sidebar`
+   przelaczone w inny uklad, wiec wszystkie obslugi dzialaja bez zmian.
+   ══════════════════════════════════════════════════════════════════════════ */
+.nav-profil-mini,.nav-menu-btn,.pasek-dol{display:none;}
+
+@media(max-width:700px){
+
+  /* ── 1. GORNY PASEK: logo, na czyim profilu pracuje, menu ── */
+  .nav-profil-mini{
+    display:inline-flex;align-items:center;gap:7px;
+    max-width:170px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--border2,rgba(255,255,255,0.16));
+    background:var(--surface2,rgba(255,255,255,0.05));
+    color:var(--text,#fff);font-family:var(--font-body,system-ui);
+    font-size:12px;font-weight:600;line-height:1;cursor:pointer;
+  }
+  .pm-kropka{width:8px;height:8px;border-radius:50%;background:var(--gold,#C9A84C);flex-shrink:0;}
+  .nav-profil-mini{height:36px;-webkit-tap-highlight-color:transparent;transition:background .16s,transform .12s;}
+  .nav-profil-mini:active,.nav-menu-btn:active{transform:scale(.96);background:var(--surface3,rgba(255,255,255,0.09));}
+  .nav-menu-btn{height:36px;width:36px;border-radius:11px;-webkit-tap-highlight-color:transparent;transition:background .16s,transform .12s;}
+  body.chrome-menu .nav-menu-btn{background:var(--purple-soft,rgba(151,125,255,0.16));border-color:var(--purple-border,rgba(151,125,255,0.4));color:var(--purple,#977DFF);}
+  .pm-nazwa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .nav-menu-btn{
+    display:inline-flex;align-items:center;justify-content:center;position:relative;
+    width:36px;height:36px;flex-shrink:0;border-radius:11px;
+    border:1px solid var(--border2,rgba(255,255,255,0.16));
+    background:var(--surface2,rgba(255,255,255,0.05));
+    color:var(--text,#fff);cursor:pointer;
+  }
+  .nav-menu-plakietka{
+    position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;
+    border-radius:999px;background:#EF4444;color:#fff;text-align:center;
+    font-family:var(--font-body,system-ui);font-size:10px;font-weight:800;line-height:17px;
+  }
+  /* Nazwa aplikacji byla chowana ponizej 600 px, bo pasek byl zatloczony. Teraz
+     sa w nim trzy rzeczy i wlasnie ona mowi, w czym sie jest. Wracaja TYLKO
+     w Content Forge: w Biblii ten napis brzmi "Content Forge" i jest droga
+     powrotna, wiec na telefonie wprowadzalby w blad - tam miejsce wskazuje
+     podswietlenie w dolnym pasku. */
+  .nav-left{gap:9px;min-width:0;}
+  nav[data-obszar="cf"] .nav-brand{display:flex;flex-shrink:0;}
+  nav[data-obszar="cf"] .cf-brand{font-size:13.5px;}
+
+  /* ── 2. KARTA USTAWIEN = ten sam .nav-right, inny uklad ── */
+  nav.app-topbar .nav-right{
+    position:fixed;left:0;right:0;top:var(--nav-h,56px);
+    flex-direction:column;align-items:stretch;gap:8px;
+    padding:16px 16px 20px;margin:0;
+    border-radius:0 0 20px 20px;
+    max-height:calc(100vh - var(--nav-h,56px) - 88px);
+    overflow-x:hidden;overflow-y:auto;
+    /* NIE var(--surface): w ciemnym motywie to rgba(255,255,255,0.05), czyli
+       5% bieli - karta byla przez to praktycznie przezroczysta i nie dalo sie
+       jej odczytac. Potrzebny jest kolor kryjacy. */
+    background:var(--bg-card-solid,#1a1035);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    border-bottom:1px solid var(--border,rgba(255,255,255,0.09));
+    box-shadow:0 24px 48px -20px rgba(0,0,0,0.65);
+    transform:translateY(-115%);transition:transform .26s var(--ease-out,ease);
+    scroll-snap-type:none;-webkit-mask-image:none;mask-image:none;
+    z-index:5;
+  }
+  html[data-theme="light"] nav.app-topbar .nav-right{background:#fff;}
+  [data-theme="light"] nav.app-topbar .nav-right{background:#fff;}
+  body.chrome-menu nav.app-topbar .nav-right{transform:translateY(0);}
+  nav.app-topbar .nav-right > *{width:100%;flex:0 0 auto;}
+
+  /* Karta byla plaska lista jednakowych pigulek bez oddechu. Separatory, ktore
+     na duzym ekranie sa kreskami miedzy strefami, staja sie tutaj NAGLOWKAMI
+     GRUP - napis bierze sie z `data-etykieta`, wiec nie trzeba zgadywac
+     selektorem, ktory separator jest ktory. Pierwsza grupa dostaje naglowek
+     z ::before samej karty. */
+  nav.app-topbar .nav-right::before{
+    content:"Profil i tryb pracy";
+    border-bottom:1px solid var(--border,rgba(255,255,255,0.08));
+    margin-bottom:4px;padding-bottom:7px;
+    font-family:var(--font-mono,ui-monospace,monospace);
+    font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--text-dim,rgba(255,255,255,0.42));
+    padding:0 4px 2px;
+  }
+  nav.app-topbar .nav-strefa{
+    display:block;width:auto;height:auto;background:none;
+    margin:16px 0 4px;padding:0 4px 7px;flex:0 0 auto;
+    border-bottom:1px solid var(--border,rgba(255,255,255,0.08));
+    font-family:var(--font-mono,ui-monospace,monospace);
+    font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--text-dim,rgba(255,255,255,0.42));
+  }
+  nav.app-topbar .nav-strefa::after{content:attr(data-etykieta);}
+  nav.app-topbar .nav-strefa + *{margin-top:0;}
+
+  nav.app-topbar .nav-right .nav-chip{
+    justify-content:flex-start;gap:12px;
+    width:100%;height:auto;min-height:48px;padding:13px 14px;
+    font-size:13.5px;border-radius:13px;
+    border-color:var(--border,rgba(255,255,255,0.09));
+  }
+  .nav-right .nav-chip:active{transform:scale(.985);}
+  .nav-right .nav-chip.is-icon{width:100%;}
+  .nav-right .tryb-seg{width:100%;}
+  .nav-right .tryb-seg-btn{flex:1;padding:9px 10px;font-size:12.5px;}
+  .nav-right .tryb-wrap{width:100%;}
+  /* Chip statusu zapisu nic nie wnosi w karcie - to komunikat chwilowy. */
+  .nav-right .cf-sync-badge{display:none;}
+  /* Przyciski ikonowe w pionowej liscie bylyby pustymi kwadratami - dostaja nazwy. */
+  .nav-right .pw-dzwonek::after{content:"Powiadomienia";}
+  .nav-right #themeToggle::after{content:"Jasny i ciemny motyw";}
+  .nav-right .is-exit::after{content:"Wyloguj się";}
+  .nav-right .hub-pomoc{font-size:0;}
+  .nav-right .hub-pomoc::after{content:"Przewodnik po ekranie";}
+  .nav-right .nav-chip.is-icon::after{
+    font-family:var(--font-body,system-ui);font-size:13px;font-weight:600;color:inherit;
+  }
+  /* W karcie nie ma juz strefy "mniej wazne" - wszystko jest tak samo czytelne. */
+  .nav-strefa ~ .nav-chip.is-icon{border-color:var(--border2);background:var(--surface2);color:var(--text-muted);}
+
+  /* Uchwyt na gorze kart wysuwanych - bez niego karta wyglada jak przyklejona
+     plansza, a nie jak cos, co da sie zsunac. Rysuje go pseudoelement, wiec nie
+     dokladamy zadnego elementu do markupu. */
+  .sidebar::before{
+    content:"";display:block;flex:0 0 auto;
+    width:38px;height:4px;border-radius:99px;margin:0 auto 12px;
+    background:var(--border2,rgba(255,255,255,0.22));
+  }
+
+  /* ── 3. DOLNY PASEK: gdzie jestem, zawsze widoczny ── */
+  .pasek-dol{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    align-items:stretch;
+    /* Zero na dole. Wczesniej bylo `6px + env(...)`, czyli pod pozycjami zostawal
+       pusty pas - na telefonie z paskiem gestow nawet kilkadziesiat pikseli.
+       Zostaje sam margines systemowy, ktory MUSI zostac, zeby pasek gestow nie
+       przykryl przyciskow. Tam, gdzie go nie ma, pasek dolega do krawedzi. */
+    /* Zero pustego pasa pod pozycjami. Margines systemowy nie jest tu paddingiem
+       paska, tylko wchodzi w SAME PRZYCISKI (nizej) - dzieki temu tlo i pole
+       dotyku siegaja krawedzi, a nie zostaje pusty pas. */
+    padding:4px 4px 0;
+    background:var(--bg-card-solid,#1a1035);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border-top:1px solid var(--border,rgba(255,255,255,0.09));
+  }
+  /* KRYTYCZNE: Content Forge ma gola regule `nav{position:fixed;top:0;height:56px}`,
+     ktora lapie KAZDY element <nav> - takze ten pasek. Bez zerowania ponizej pasek
+     ladowal na GORZE ekranu i przykrywal gorny pasek: znikaly logo, nazwa profilu
+     i menu. Selektor `nav.pasek-dol` bije gola `nav` i jawnie kasuje wszystko,
+     co stamtad przyciekalo. */
+  nav.pasek-dol{
+    /* -1 px, zeby przy niecalkowitym powiekszeniu ekranu nie zostal wlosowy szew
+       miedzy paskiem a krawedzia. */
+    top:auto;bottom:-1px;height:auto;min-height:0;
+    padding-bottom:1px;
+    justify-content:stretch;
+    border-bottom:0;box-shadow:none;
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  }
+  html[data-theme="light"] .pasek-dol,
+  [data-theme="light"] .pasek-dol{background:#fff;}
+  .pd-poz{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:50px;border:0;border-radius:13px;background:transparent;
+    /* Margines systemowy zjada SAM przycisk - pole dotyku rosnie, a pod paskiem
+       nie zostaje pusty pas. */
+    padding:7px 2px calc(6px + min(env(safe-area-inset-bottom,0px), 10px));
+    /* --text-dim bylo za blade na male napisy pod ikonami. */
+    color:var(--text-muted,rgba(255,255,255,0.62));
+    font-family:var(--font-body,system-ui);font-size:10px;font-weight:600;
+    letter-spacing:0.01em;line-height:1;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:color .16s var(--ease-out,ease),background .16s var(--ease-out,ease),transform .12s;
+  }
+  .pd-poz svg{width:21px;height:21px;display:block;stroke-width:1.9;}
+  .pd-poz.jest{color:var(--purple,#977DFF);background:var(--purple-soft,rgba(151,125,255,0.14));}
+  .pd-poz.jest svg{stroke-width:2.2;}
+  .pd-poz:active{transform:scale(.94);background:var(--surface3,rgba(255,255,255,0.07));}
+  [data-theme="light"] .pd-poz{color:#5B5170;}
+  [data-theme="light"] .pd-poz.jest{color:#7C3DFF;background:rgba(124,61,255,0.10);}
+
+  /* Tresc nie moze chowac sie pod dolnym paskiem. */
+  /* Dokladnie tyle, ile zajmuje pasek - nie wiecej, zeby nie robic pustki
+     na koncu strony, i nie mniej, zeby tresc nie chowala sie pod paskiem. */
+  .main,.main-content{padding-bottom:calc(64px + min(env(safe-area-inset-bottom,0px), 10px)) !important;}
+}
+
+/* Zielen --green (#10B981) na bialym tle daje kontrast 2.4 - napisy "Biblia
+   aktywna" i "DNA glosu: ..." byly na jasnym motywie praktycznie niewidoczne.
+   Dotyczy obu aplikacji i takze duzego ekranu, wiec poprawka jest globalna. */
+[data-theme="light"] .bible-text{color:#0B7A5B;}
+[data-theme="light"] .bible-dot{background:#0B7A5B;}
+[data-theme="light"] .bible-text.off{color:#6B5E80;}
+[data-theme="light"] .bible-dot.off{background:#A79BB8;}

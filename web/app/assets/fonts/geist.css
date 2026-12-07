@@ -1,0 +1,23 @@
+/* Geist + Geist Mono - hostowane lokalnie na platformie.
+   Wczesniej leciały z cdn.jsdelivr.net i zwracały 404 (paczka npm "geist"
+   nie zawiera pliku style.css), przez co font marki w ogóle się nie ładował,
+   a dwa martwe arkusze blokowały renderowanie strony.
+   Pliki variable pokrywają cały zakres grubości 100-900. */
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('Geist-Variable.woff2') format('woff2-variations'),
+       url('Geist-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('GeistMono-Variable.woff2') format('woff2-variations'),
+       url('GeistMono-Variable.woff2') format('woff2');
+}

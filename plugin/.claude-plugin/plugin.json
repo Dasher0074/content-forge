@@ -1,0 +1,10 @@
+{
+  "name": "content-forge",
+  "displayName": "Content Forge",
+  "description": "Planowanie i pisanie contentu z AI głosem Twojej marki: Biblia marki, DNA głosu, filary, profil na Instagramie, miesięczna sesja tematów, plan publikacji, hooki, scenariusze rolek, posty, sekwencja JJC, storytelling i recykling treści. Wyniki zapisuje w plikach w folderze marki.",
+  "author": { "name": "Patrycja Dryja" },
+  "homepage": "https://github.com/Inkubator-Agencji/content-forge",
+  "repository": "https://github.com/Inkubator-Agencji/content-forge",
+  "license": "AGPL-3.0-only",
+  "keywords": ["content", "instagram", "copywriting", "personal-brand", "social-media", "polski"]
+}
