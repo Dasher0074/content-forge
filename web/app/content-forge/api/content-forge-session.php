@@ -270,8 +270,7 @@ function buildUserPrompt(
     }
 
     if (!empty($sources)) {
-        $validSources = ['Filary contentu', 'Pytania avatara', 'Certainty Statements', 'Pain Points', 'Content Forge AI', "Competitor's Failure"];
-        $filtered = array_filter($sources, fn($s) => in_array($s, $validSources));
+        $filtered = normalizeSources($sources);
         if ($filtered) {
             $parts[] = "PREFEROWANE ŹRÓDŁA TEMATÓW: " . implode(', ', $filtered);
             $parts[] = "→ Priorytetyzuj te źródła w generacji.";
@@ -305,6 +304,39 @@ function buildUserPrompt(
     $parts[] = "Zwróć WYŁĄCZNIE poprawny JSON - bez tekstu, bez markdown code blocks.";
 
     return implode("\n", $parts);
+}
+
+/**
+ * Front wysyła polskie nazwy źródeł, a prompt systemowy zna nazwy wewnętrzne.
+ * Mapuje obie wersje na nazwy z promptu; nieznane wartości odrzuca, duplikaty usuwa.
+ */
+function normalizeSources(array $sources): array
+{
+    $map = [
+        'filary contentu' => 'Filary contentu',
+        'pytania avatara' => 'Pytania avatara',
+        'pytania odbiorcy' => 'Pytania avatara',
+        'certainty statements' => 'Certainty Statements',
+        'zdania, których jesteś pewna' => 'Certainty Statements',
+        'zdania, których jesteś pewien' => 'Certainty Statements',
+        'twoje pewniki' => 'Certainty Statements',
+        'pain points' => 'Pain Points',
+        'bóle odbiorcy' => 'Pain Points',
+        'content forge ai' => 'Content Forge AI',
+        "competitor's failure" => "Competitor's Failure",
+        'słabość konkurencji' => "Competitor's Failure",
+    ];
+    $out = [];
+    foreach ($sources as $s) {
+        if (!is_string($s)) {
+            continue;
+        }
+        $key = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $s)));
+        if (isset($map[$key])) {
+            $out[$map[$key]] = true;
+        }
+    }
+    return array_keys($out);
 }
 
 function calculateMixTargets(int $count): array
